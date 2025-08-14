@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Farewell Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css?family=Pacifico&display=swap');
+    body {
+      background: linear-gradient(135deg, #ffe6e6 0%, #d1fff7 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+    }
+    .form-container {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      padding: 40px 32px;
+      min-width: 340px;
+      animation: drop-in 1s cubic-bezier(.68,-0.55,.27,1.55);
+      position: relative;
+      z-index: 2;
+    }
+    @keyframes drop-in {
+      0% { transform: scale(0.7) translateY(-80px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    h2 {
+      text-align: center;
+      color: #ff4b91;
+      font-family: 'Pacifico', cursive;
+      margin-bottom: 24px;
+      font-size: 2rem;
+      letter-spacing: 1.5px;
+      animation: fadeIn 1.2s 0.5s backwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #444;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #f1c7e6;
+      border-radius: 7px;
+      outline: none;
+      transition: box-shadow 0.3s;
+    }
+    input:focus, select:focus {
+      box-shadow: 0 0 8px #ffb3d1;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 12px 0;
+      background: linear-gradient(90deg, #ff4b91 0%, #ffb3d1 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      font-family: 'Pacifico', cursive;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255,75,145,0.13);
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 12px;
+      letter-spacing: 1.2px;
+    }
+    .submit-btn:hover {
+      background: linear-gradient(90deg, #ffb3d1 0%, #ff4b91 100%);
+      transform: scale(1.03);
+    }
+    /* Popup Styling */
+    .popup-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      animation: fadeIn 0.5s;
+    }
+    .popup-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(255,75,145,0.13);
+      padding: 36px 28px;
+      text-align: center;
+      min-width: 330px;
+      position: relative;
+      overflow: visible;
+      animation: drop-in 0.7s;
+    }
+    .draw-canvas {
+      width: 220px;
+      height: 110px;
+      display: block;
+      margin: 0 auto 8px auto;
+      border: none;
+      background: transparent;
+    }
+    .popup-msg {
+      font-family: 'Pacifico', cursive;
+      color: #ff4b91;
+      font-size: 1.8rem;
+      margin-top: 8px;
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: fadeMsg 1.8s 1.5s forwards;
+    }
+    @keyframes fadeMsg {
+      to { opacity: 1; }
+    }
+    .close-btn {
+      margin-top: 18px;
+      padding: 7px 22px;
+      background: linear-gradient(90deg, #d1fff7 0%, #ffb3d1 100%);
+      color: #ff4b91;
+      border: none;
+      border-radius: 7px;
+      font-size: 1rem;
+      font-family: 'Pacifico', cursive;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(255,75,145,0.09);
+      transition: background 0.3s;
+    }
+    .close-btn:hover {
+      background: linear-gradient(90deg, #ffb3d1 0%, #d1fff7 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Farewell Form</h2>
+    <form id="farewellForm" autocomplete="off">
+      <div class="form-group">
+        <label for="firstname">First Name</label>
+        <input type="text" id="firstname" name="firstname" required placeholder="Enter first name">
+      </div>
+      <div class="form-group">
+        <label for="lastname">Last Name</label>
+        <input type="text" id="lastname" name="lastname" required placeholder="Enter last name">
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required placeholder="e.g. +234 800 000 0000" pattern="^\+?\d{10,15}$">
+      </div>
+      <div class="form-group">
+        <label for="tremendous">Was the day tremendous?</label>
+        <select id="tremendous" name="tremendous" required>
+          <option value="">Select...</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+      <button class="submit-btn" type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Popup Message -->
+  <div id="popupBg" class="popup-bg" style="display:none;">
+    <div class="popup-card">
+      <canvas id="drawCanvas" class="draw-canvas"></canvas>
+      <div class="popup-msg">I love you all ❤️</div>
+      <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Pencil Drawing Animation for Love Symbol and Text
+    function drawLove(canvas, callback) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.strokeStyle = "#ff4b91";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      // Draw heart using Bezier curves
+      let t = 0, maxT = 1, step = 0.01;
+      let points = [];
+
+      function heartPath(t) {
+        // Parametric heart curve
+        let x = 110 + 60 * Math.sin(t) ** 3;
+        let y = 60 - 36 * Math.cos(t) + 30 * Math.cos(2*t) + 12 * Math.cos(3*t) + 8 * Math.cos(4*t);
+        return {x, y};
+      }
+
+      function animate() {
+        if (t <= maxT) {
+          let pt = heartPath(Math.PI * 2 * t);
+          points.push(pt);
+          if (points.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(points[points.length-2].x, points[points.length-2].y);
+            ctx.lineTo(pt.x, pt.y);
+            ctx.stroke();
+          }
+          t += step;
+          requestAnimationFrame(animate);
+        } else {
+          // Draw pencil tip
+          let last = points[points.length-1];
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(last.x+4, last.y, 6, 0, 2*Math.PI);
+          ctx.fillStyle = "#ffbe76";
+          ctx.fill();
+          ctx.restore();
+          // After heart, animate text
+          setTimeout(callback, 1200);
+        }
+      }
+      animate();
+    }
+
+    // Form submission handler
+    document.getElementById('farewellForm').addEventListener('submit', function(e){
+      e.preventDefault();
+
+      // Get form data
+      const firstname = document.getElementById('firstname').value;
+      const lastname = document.getElementById('lastname').value;
+      const phone = document.getElementById('phone').value;
+      const tremendous = document.getElementById('tremendous').value;
+
+      // Prepare email body
+      const email = "opeyemimuritala24@gmail.com";
+      const subject = "Farewell Form Submission";
+      const body = 
+`First Name: ${firstname}
+Last Name: ${lastname}
+Phone Number: ${phone}
+Was the day tremendous?: ${tremendous}`;
+      // Open email client (mailto)
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      // Show popup after a short delay to allow mailto to trigger
+      setTimeout(() => {
+        document.getElementById('popupBg').style.display = 'flex';
+        // Animate the love drawing
+        drawLove(document.getElementById('drawCanvas'), () => {
+          // Reveal the I love you all message
+          document.querySelector('.popup-msg').style.opacity = 1;
+        });
+      }, 2000);
+    });
+
+    function closePopup() {
+      document.getElementById('popupBg').style.display = 'none';
+      document.querySelector('.popup-msg').style.opacity = 0;
+      // Reset canvas
+      const canvas = document.getElementById('drawCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      // Optionally reset form
+      document.getElementById('farewellForm').reset();
+    }
+  </script>
+</body>
+</html>
